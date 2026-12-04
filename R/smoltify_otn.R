@@ -60,7 +60,7 @@ m<-meta %>%
   dplyr::select(-.data$n_ID) %>%
   dplyr::select(Vendor, Transmitter, ID, ID2, ID3, ID4, oid, tagCodeType) %>%
   tidyr::gather(key, value, -tagCodeType, -Transmitter, -Vendor, -oid) %>%
-  dplyr::select(oid, key, value) %>%
+  dplyr::select(oid, key, value, Transmitter) %>%
   arrange(value) %>%
   dplyr::rename(ID = oid) %>%
   right_join(meta %>%
